@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WaitQ – Estimasi Waktu Tunggu Antrean Kafe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head><body>
+<header class="top"><div class="brand"><span class="mark">WaitQ</span><span class="sub">Estimasi waktu tunggu antrean kafe</span></div><div class="rt"><nav class="mode" aria-label="Halaman"><a href="#beranda">Beranda</a><a href="#perhitungan">Perhitungan</a><a href="#basis">Basis pengetahuan</a><a href="#riwayat">Riwayat</a><a href="#tentang">Tentang</a></nav><button class="ghost" id="th" type="button">Ganti tema</button></div></header>
+<section class="landing"><div><h1>Tahu dulu berapa lama antre, sebelum kamu berdiri di barisan.</h1><p>Jawab tiga pertanyaan tentang kondisi kafe. WaitQ menghitung perkiraan waktu tunggunya dengan logika fuzzy Mamdani.</p><button class="btn go" id="go" type="button">Cek antrean sekarang</button></div><div class="vis" id="lv" aria-hidden="true"></div></section>
+<section class="cek" id="cek"><div id="steps"></div><div class="hero" id="res" hidden></div></section>
+<section class="more"><h2>Pilih kondisi kafe</h2><div class="pc" id="pc"></div><h2>Dari input ke estimasi</h2><ol class="st"><li><b>Masukkan kondisi</b><span>Atur jumlah antrean, kasir aktif, dan waktu pelayanan dengan slider atau angka.</span></li><li><b>Proses fuzzy</b><span>Lihat derajat keanggotaan, aturan yang menyala, dan agregasi MAX.</span></li><li><b>Baca hasil</b><span>Telusuri centroid, bandingkan skenario, lalu simpan estimasi.</span></li></ol><p class="warn">WaitQ adalah simulator berbasis aturan. Parameter dan hasilnya belum divalidasi dengan data lapangan.</p></section>
+<section class="about" id="about"><div class="ph"><h2>Tentang WaitQ</h2><p>Project UAS Sistem Pakar, Universitas Lampung. Sistem estimasi waktu tunggu antrean kafe dengan logika fuzzy metode Mamdani.</p></div>
+<div class="facts"><div><b>3</b>Variabel input</div><div><b>12</b>Himpunan fuzzy</div><div><b>27</b>Aturan IF–THEN</div><div><b>1</b>Variabel output</div></div>
+<div class="ab"><div><h3>Cara kerja</h3><p>WaitQ memperkirakan waktu tunggu sejak masuk antrean sampai mulai dilayani kasir. Tiga input dimasukkan manual, lalu diproses lewat fuzzifikasi, inferensi MIN, agregasi MAX, dan centroid numerik. Aplikasi tidak memesan, tidak mengambil data kafe secara langsung, dan tidak memerlukan dataset latih.</p></div><div><h3>Batasan model</h3><p>Parameter dan rule base berasal dari rancangan awal, belum dikalibrasi dengan observasi kafe. Output dibatasi 0–60 menit. Status kasir bebas atau sibuk tidak dimodelkan, dan hasilnya tidak selalu monoton saat satu input berubah. Jangan dibaca sebagai kepastian waktu tunggu.</p></div><div><h3>Teknologi</h3><ul><li>Antarmuka: HTML dan CSS</li><li>Mesin fuzzy: JavaScript</li><li>Visualisasi: SVG</li><li>Riwayat: LocalStorage</li></ul></div><div><h3>Tim</h3><ul><li>Reggy Desvita Kamal</li><li>Putri Maharani</li><li>Ikbal Feri Amanda</li></ul><p style="margin-top:8px">Mata kuliah Sistem Pakar, Jurusan Ilmu Komputer, FMIPA Universitas Lampung.</p></div></div></section>
+<main class="wrap">
+<section class="ticket" aria-label="Input kondisi antrean">
+<h2>Kondisi antrean</h2><p>Geser atau ketik nilainya, atau mulai dari contoh kondisi.</p><div class="pre" id="pre"></div>
+<div class="tear"></div><div id="form"></div>
+<button class="btn" id="save" type="button">Simpan ke riwayat</button>
+</section>
+<section aria-live="polite"><div id="ph"></div><div class="hero" id="hero"></div><div class="tabs" id="tabs" role="tablist"></div><div id="pane"></div></section>
+</main>
+<script src="js/fuzzy.js"></script>
+<script src="js/app.js"></script>
+</body></html>
